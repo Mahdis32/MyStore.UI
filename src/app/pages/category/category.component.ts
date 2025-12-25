@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CategoryModel, CategoryService } from '../../service/category/category.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-category',
   standalone : true ,
-  imports: [],
+  imports: [CommonModule, FormsModule],
   templateUrl: './category.component.html',
   styleUrl: './category.component.css'
 })
@@ -17,7 +20,7 @@ export class CategoryComponent implements OnInit {
  form : {id : number | null ; title : string } = {id : null , title : ''}
  // |null yani nullable
  
- constructor(private categoryService : CategoryService) {}
+ constructor(private categoryService : CategoryService, private router: Router) {}
 
  ngOnInit(): void {
    
@@ -83,5 +86,5 @@ this.categoryService.deleteCategory(id).subscribe({
 
 }
 
- 
+
 }
